@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f4fd1"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Rutina espalda y hombros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: entrenador claro y paciente, para alguien que nunca pisó un gym
+   IDEA: la planilla de rutina que te dan en el gimnasio, con los muñequitos de cada ejercicio cobrando vida
+   PICTURE: figura animada grande haciendo elevaciones laterales; cada ejercicio animado en 3 vistas
+   COLOUR and TYPE: blanco, tinta casi negra, azul cobalto de colchoneta, coral para el músculo que trabaja; Barlow Condensed + Barlow
+   LAYOUT: banda azul de portada, semana en tira, tablas por día, fichas de ejercicio en grilla */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1116);--ink:light-dark(#121417,#eceef2);--mut:light-dark(#555c6b,#a2a9b7);--line:light-dark(#e3e6ec,#262a33);--card:light-dark(#f5f6f9,#171a21);--blue:light-dark(#1f4fd1,#2c56cc);--hot:#ff4b3a;--hotf:light-dark(#ffb1a8,#8c3a33);--body:var(--ink);--bodyf:light-dark(#9aa1b0,#5d6474);--eq:light-dark(#c3cad8,#3c4352);--eqf:light-dark(#dfe4ec,#252a35);--eqd:light-dark(#3a4256,#aeb6c8);--floor:light-dark(#eef0f4,#1b1f27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(32px,4vw,44px);margin-bottom:12px}h3{font-size:26px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--blue);color:#fff;--body:#fff;--bodyf:#9db3f2;--hotf:#ff9d92;--eq:#6f8fe6;--eqf:#5578d8;--eqd:#fff;--floor:#2a5ad8;padding-bottom:0}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero p.lead{font-size:19px;max-width:34em;opacity:.95}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0 32px}.stats b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif}.stats span{font-size:14px;opacity:.85}
+.herofig{height:min(52vh,460px);position:relative}.herofig svg{position:absolute;inset:0;width:100%;height:100%}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;padding:10px 14px;border-radius:999px}.nav a:hover{background:var(--card)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:18px 0 28px}
+.week div{border-radius:10px;padding:10px 8px;background:var(--card);text-align:center;font-size:14px}.week b{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.week .g{background:var(--blue);color:#fff}.week .c{background:var(--ink);color:var(--bg)}.week .o{outline:2px dashed var(--mut);background:none}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut);font-weight:600}
+td a{color:var(--ink);font-weight:600;text-decoration-color:var(--hot);text-underline-offset:3px}td.n{white-space:nowrap}
+.note{color:var(--mut);font-size:15px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:10px}
+.rules div{background:var(--card);border-radius:14px;padding:18px}.rules h3{font-size:23px;margin-bottom:6px}.rules p{margin:0}
+.lib{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
+.ex{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--bg)}
+.ex .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--mut);margin-top:4px}
+.mus{display:flex;gap:8px;align-items:center;font-size:15px;margin:6px 0 10px}.mus i{width:12px;height:12px;border-radius:50%;background:var(--hot);flex:none}
+.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--card);border-radius:12px;padding:8px}
+.vw{position:relative;aspect-ratio:10/11}.vw svg{position:absolute;inset:0;width:100%;height:100%}.vw span{position:absolute;left:4px;top:2px;font-size:13px;color:var(--mut)}
+.vsel{display:none}.bars b{white-space:nowrap}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}.ph{font:700 22px "Barlow Condensed",sans-serif;margin-left:auto;color:var(--blue)}
+.ph.p2{color:var(--hot)}
+ol,ul{padding-left:1.3em;margin:8px 0}li{margin:4px 0}.ex h4{margin:14px 0 2px;font-size:15px;text-transform:none}
+.log{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.log input{font:16px Barlow;width:84px;min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+svg .b{stroke:var(--body);stroke-linecap:round}svg .bc{fill:var(--body)}svg .bf{stroke:var(--bodyf);stroke-linecap:round}svg .bfc{fill:var(--bodyf)}
+svg .hl,svg .hl2{stroke:var(--hot);stroke-linecap:round}svg .hlc{fill:var(--hot)}svg .hlf{stroke:var(--hotf);stroke-linecap:round}svg .hlfc{fill:var(--hotf)}
+svg .eye{fill:var(--bg)}.hero svg .eye{fill:var(--blue)}svg .eq{stroke:var(--eq);stroke-linecap:round}svg .eqp{fill:var(--eqf);stroke:var(--eq)}
+svg .eqd,svg .cab{stroke:var(--eqd);stroke-linecap:round}svg .eqdc{fill:var(--eqd)}svg .eqdp{fill:var(--eqd);opacity:.75}svg .nr{opacity:.28}
+svg .fll{stroke:var(--mut);stroke-width:1}svg .fl{fill:var(--floor)}
+.food{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}
+.big{font:700 clamp(40px,6vw,60px)/1 "Barlow Condensed",sans-serif;color:var(--blue)}
+.bars div{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:15px}.bars i{height:14px;border-radius:7px;background:var(--blue);flex:none}
+.warn{border-left:4px solid var(--hot);padding:4px 0 4px 16px}
+a{color:var(--blue)}
+@media(max-width:760px){.hero .in,.food{grid-template-columns:minmax(0,1fr)}.herofig{height:320px;order:-1}.week{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:13px}.ex{padding:12px}.views{grid-template-columns:minmax(0,1fr)}.vw{aspect-ratio:1/1}.vw:not(.on){display:none}.vsel{display:flex;gap:6px;margin-top:8px}.vsel button{flex:1;padding:0 6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="band hero"><div class="in">
+ <div>
+  <h1>Espalda ancha y hombros, desde cero</h1>
+  <p class="lead">Rutina de cuerpo completo con foco en espalda y hombros: 2 días de gimnasio y 1 o 2 en casa con mancuernas. Cada ejercicio tiene su animación vista de frente, de costado y en diagonal, y los pasos uno por uno.</p>
+  <div class="stats"><div><b>3–4</b><span>días por semana</span></div><div><b>50–60 min</b><span>por sesión</span></div><div><b>12 semanas</b><span>primer bloque</span></div></div>
+ </div>
+ <div class="herofig" aria-label="Figura animada haciendo elevaciones laterales"><svg id="herosvg"></svg></div>
+</div></header>
+<nav class="nav" aria-label="Secciones"><button id="inst" hidden style="flex:none;background:var(--blue);color:#fff;border-color:var(--blue)">Instalar app</button><a href="#semana">La semana</a><a href="#como">Cómo entrenar</a><a href="#ejercicios">Ejercicios</a><a href="#comida">Comer para crecer</a><a href="#ciencia">Base científica</a></nav>
+
+<section class="band" id="semana"><div class="in">
+ <h2>Tu semana</h2>
+ <p class="note">Los días son un ejemplo: lo importante es dejar al menos un día de descanso entre los dos días de gym.</p>
+ <div class="week">
+  <div class="g"><b>Lun</b>Gym A</div><div><b>Mar</b>Descanso</div><div class="c"><b>Mié</b>Casa C</div><div><b>Jue</b>Descanso</div><div class="g"><b>Vie</b>Gym B</div><div class="o"><b>Sáb</b>Casa D (opcional)</div><div><b>Dom</b>Descanso</div>
+ </div>
+ <div class="tabs" id="tabs" role="tablist"></div>
+ <div id="plan"></div>
+ <p class="note">“3 × 10–12” quiere decir: 3 series de entre 10 y 12 repeticiones. El descanso es el tiempo entre una serie y la siguiente.</p>
+</div></section>
+
+<section class="band" id="como" style="background:var(--card)"><div class="in">
+ <h2>Cómo entrenar (leé esto antes del primer día)</h2>
+ <div class="rules">
+  <div><h3>Repetición y serie</h3><p>Una <b>repetición</b> es hacer el movimiento completo una vez (subir y bajar). Una <b>serie</b> es un grupo de repeticiones seguidas. Después de cada serie descansás el tiempo indicado.</p></div>
+  <div><h3>Semanas 1 y 2: aprender</h3><p>Hacé <b>2 series</b> por ejercicio en vez de 3, con peso liviano. El objetivo es aprender la técnica mirando las animaciones. Desde la semana 3, hacé las series completas.</p></div>
+  <div><h3>Cuánto esforzarte</h3><p>Terminá cada serie sintiendo que te quedaban <b>1 a 3 repeticiones más</b> con buena técnica. Si te quedaban 5 o más, el peso es poco. Si la técnica se rompe, cortá ahí.</p></div>
+  <div><h3>Cómo subir de peso</h3><p>Cuando hacés el máximo del rango en todas las series (por ejemplo, 12-12-12), la próxima vez subí el peso lo mínimo posible y volvé a empezar desde abajo del rango (10). Anotá siempre peso y repeticiones.</p></div>
+  <div><h3>Calentamiento</h3><p>5 minutos de bici o caminata y, en el primer ejercicio de espalda, de hombros y de piernas, 1–2 series cortas con poco peso antes de las series de verdad.</p></div>
+  <div><h3>Ritmo</h3><p>La parte que hace fuerza, controlada (alrededor de 1 segundo). La vuelta, lenta: 2–3 segundos. Nunca rebotes. Respirá: soltá el aire al hacer fuerza y tomalo al volver.</p></div>
+ </div>
+ <p class="warn" style="margin-top:22px"><b>Dolor:</b> el ardor muscular y la fatiga son normales; las agujetas de los primeros días también. Un dolor punzante, en la articulación, o que no se va al terminar, no: pará ese ejercicio y consultá. Si tenés alguna condición médica, consultá con tu médico antes de empezar.</p>
+</div></section>
+
+<section class="band" id="ejercicios"><div class="in">
+ <h2>Los 12 ejercicios</h2>
+ <p class="note">En coral, el músculo que trabaja. La figura gris es el lado más lejano del cuerpo. Podés pausar o ver en cámara lenta. Lo que anotes en “Mi último registro” queda guardado solo en este navegador.</p>
+ <div class="lib" id="lib"></div>
+</div></section>
+
+<section class="band" id="comida" style="background:var(--card)"><div class="in">
+ <h2>Comer para crecer</h2>
+ <div class="food">
+  <div>
+   <p>Si sos delgado, el entrenamiento solo no alcanza: sin comer un poco más de lo que gastás, el cuerpo no tiene con qué construir músculo nuevo. No hace falta una dieta rara; hace falta constancia.</p>
+   <h3>Tres reglas</h3>
+   <ol>
+    <li><b>Comé un poco de más.</b> Sumá a lo que comés hoy el equivalente a una colación extra por día (por ejemplo: un sándwich de queso y huevo, o un yogur con avena y banana).</li>
+    <li><b>Proteína en cada comida.</b> Apuntá a <b>1,6–2 g por kilo de peso por día</b> (con 60 kg: unos 100–120 g), repartidos en 3–4 comidas.</li>
+    <li><b>Controlá con la balanza.</b> Pesate 2–3 mañanas por semana, en ayunas, y mirá el promedio. Buscá subir <b>alrededor de 1–2 kg por mes</b>. Si en 2–3 semanas no sube, agregá otra colación; si sube más rápido, sacá un poco.</li>
+   </ol>
+   <p>Dormí 7–9 horas: es cuando el músculo se recupera.</p>
+  </div>
+  <div>
+   <div class="big" id="protg">1,6–2 g/kg</div><p class="note" style="margin-top:4px">de proteína por día. <label>Tu peso: <input id="peso" inputmode="decimal" style="font:16px Barlow;width:80px;min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)"> kg</label></p>
+   <h3 style="margin-top:14px">Cuánta proteína trae cada cosa (aprox.)</h3>
+   <div class="bars" id="bars"></div>
+   <p class="note">Valores aproximados por porción típica; varían según la marca y el corte.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="ciencia"><div class="in">
+ <h2>Por qué está armada así</h2>
+ <ul>
+  <li><b>Cada músculo se entrena 2–3 veces por semana.</b> Un metaanálisis sobre frecuencia concluyó que, con el mismo volumen, entrenar cada músculo dos veces por semana da más crecimiento que una sola (<a href="https://pubmed.ncbi.nlm.nih.gov/27102172/">Schoenfeld y col., 2016</a>).</li>
+  <li><b>Espalda: unas 15 series semanales; hombro lateral: 9–12.</b> El crecimiento aumenta con la cantidad de series semanales; con 10 o más por músculo los resultados fueron mejores que con menos (<a href="https://www.researchgate.net/publication/305455324">Schoenfeld, Ogborn y Krieger, 2017</a>). Empezamos en la zona baja-media porque sos principiante.</li>
+  <li><b>Proteína ≈ 1,6 g/kg.</b> En el metaanálisis más grande sobre el tema, por encima de unos 1,6 g por kilo por día ya no hubo más ganancia de masa muscular (<a href="https://pubmed.ncbi.nlm.nih.gov/28698222/">Morton y col., 2018</a>).</li>
+  <li><b>El ancho viene de dos lugares:</b> los dorsales (jalón y remos) y la parte lateral del hombro (elevaciones laterales). Por eso son los ejercicios que más se repiten en la semana.</li>
+ </ul>
+ <p class="note">Esta guía no reemplaza a un profesional. En el gimnasio, pedile al instructor que te mire la técnica los primeros días: es gratis y vale oro.</p>
+</div></section>
+<script>
+// Motor de figuras: pose 3D -> proyección en vistas -> SVG
+const D = Math.PI / 180;
+const LEN = { torso: .50, neck: .14, head: .095, sh: .19, hip: .09, ua: .30, fa: .28, th: .44, sh2: .43, foot: .15 };
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+const mid = (a, b) => mul(add(a, b), .5);
+const norm = a => { const l = Math.hypot(...a) || 1; return mul(a, 1 / l); };
+function dl(s, a, side) { s *= D; a *= D; return [side * Math.sin(a), -Math.cos(a) * Math.cos(s), Math.cos(a) * Math.sin(s)]; }
+function tw(v, u, f) { return [v[0], v[1] * u[1] + v[2] * f[1], v[1] * u[2] + v[2] * f[2]]; }
+const WU = [0, 1, 0], WF = [0, 0, 1];
+
+function pose(p) {
+  const L = p.L * D, u = [0, Math.cos(L), Math.sin(L)], f = [0, -Math.sin(L), Math.cos(L)];
+  const J = { u, f };
+  J.pel = p.P.slice();
+  J.neck = add(J.pel, mul(u, LEN.torso));
+  J.head = add(J.neck, mul(u, LEN.neck));
+  for (const [k, side] of [['R', 1], ['L', -1]]) {
+    const arm = (k === 'L' && p.armL) || p.arm, leg = (k === 'L' && p.legL) || p.leg;
+    J['sh' + k] = add(add(J.neck, [side * LEN.sh, 0, 0]), mul(u, -.03));
+    J['el' + k] = add(J['sh' + k], mul(tw(dl(arm.ua[0], arm.ua[1], side), u, f), LEN.ua));
+    J['h' + k] = add(J['el' + k], mul(tw(dl(arm.fa[0], arm.fa[1], side), u, f), LEN.fa));
+    J['hip' + k] = add(J.pel, [side * LEN.hip, 0, 0]);
+    J['kn' + k] = add(J['hip' + k], mul(tw(dl(leg.th[0], leg.th[1], side), WU, WF), LEN.th));
+    J['an' + k] = add(J['kn' + k], mul(tw(dl(leg.sh[0], leg.sh[1], side), WU, WF), LEN.sh2));
+    J['toe' + k] = add(J['an' + k], mul(norm(leg.ft || [0, -.3, 1]), LEN.foot));
+  }
+  if (p.anchor) {
+    const a = p.anchor, j = J[a.j], d = [0, a.y == null ? 0 : a.y - j[1], a.z == null ? 0 : a.z - j[2]];
+    for (const k in J) if (k !== 'u' && k !== 'f') J[k] = add(J[k], d);
+  }
+  return J;
+}
+function lerp(a, b, t) {
+  if (typeof a === 'number') return a + (b - a) * t;
+  if (Array.isArray(a)) return a.map((v, i) => lerp(v, b[i], t));
+  if (a && typeof a === 'object') { const o = {}; for (const k in a) o[k] = (b && k in b) ? lerp(a[k], b[k], t) : a[k]; return o; }
+  return a;
+}
+function merge(base, o) {
+  if (!o) return JSON.parse(JSON.stringify(base));
+  const r = JSON.parse(JSON.stringify(base));
+  for (const k in o) r[k] = (o[k] && typeof o[k] === 'object' && !Array.isArray(o[k]) && r[k]) ? merge(r[k], o[k]) : JSON.parse(JSON.stringify(o[k]));
+  return r;
+}
+// ---- primitivas ----
+const seg = (a, b, w, c) => ({ t: 'seg', a, b, w, c });
+const circ = (p, r, c) => ({ t: 'circ', p, r, c });
+const box = (lo, hi, c = 'eq') => { const P = []; for (const x of [lo[0], hi[0]]) for (const y of [lo[1], hi[1]]) for (const z of [lo[2], hi[2]]) P.push([x, y, z]); return { t: 'poly', pts: P, c }; };
+const slab = (p0, p1, hw, tv, c = 'eq') => { const P = []; for (const p of [p0, p1]) for (const sx of [-hw, hw]) for (const st of [-1, 1]) P.push(add(add(p, [sx, 0, 0]), mul(tv, st))); return { t: 'poly', pts: P, c }; };
+function db(p, axis) { // mancuerna
+  const ax = axis === 'x' ? [1, 0, 0] : axis === 'y' ? [0, 1, 0] : axis === 'z' ? [0, 0, 1] : norm(axis);
+  const a = add(p, mul(ax, -.09)), b = add(p, mul(ax, .09));
+  return [seg(a, b, .03, 'eqd'), circ(a, .055, 'eqd'), circ(b, .055, 'eqd')];
+}
+function body(J, hl) {
+  const H = new Set(hl || []), c = k => H.has(k) ? 'hl' : 'b', o = [];
+  for (const k of ['R', 'L']) {
+    const o2 = [seg(J['sh' + k], J['el' + k], .075, H.has('arms') ? 'hl' : 'b'), seg(J['el' + k], J['h' + k], .065, 'b'),
+      seg(J['hip' + k], J['kn' + k], .095, c('legs')), seg(J['kn' + k], J['an' + k], .075, c('legs')), seg(J['an' + k], J['toe' + k], .055, 'b')];
+    if (H.has('delt')) o2.push(circ(add(J['sh' + k], mul(J.u, -.02)), .062, 'hl'));
+    if (H.has('rdelt')) o2.push(circ(add(add(J['sh' + k], mul(J.f, -.04)), mul(J.u, -.02)), .058, 'hl'));
+    for (const q of o2) { q.s = k; o.push(q); }
+  }
+  o.push(seg(J.pel, J.neck, .17, H.has('back') ? 'hl' : H.has('chest') ? 'hl2' : 'b'));
+  o.push(seg(J.shR, J.shL, .08, H.has('traps') || H.has('back') ? 'hl' : 'b'), seg(J.hipR, J.hipL, .11, c('glutes')));
+  if (H.has('glutes')) o.push(circ(add(J.pel, mul(J.f, -.05)), .085, 'hl'));
+  o.push(seg(J.neck, J.head, .06, 'b'), { t: 'head', p: J.head, f: J.f, u: J.u }, { t: 'meta', R: J.shR, L: J.shL, pel: J.pel, neck: J.neck });
+  return o;
+}
+// ---- proyección ----
+function proj(p, v) {
+  const y = v.yaw * D, pi = (v.p || 0) * D;
+  const X = -p[0] * Math.cos(y) + p[2] * Math.sin(y);
+  const dep = p[2] * Math.cos(y) + p[0] * Math.sin(y);
+  return [X, p[1] * Math.cos(pi) - dep * Math.sin(pi), dep * Math.cos(pi) + p[1] * Math.sin(pi)];
+}
+function hull(P) {
+  P = P.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo = [], up = [];
+  for (const p of P) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+  for (const p of P.slice().reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+}
+function prims(ex, t) {
+  const pa = ex.A, pb = ex.B, p = lerp(pa, pb, t);
+  const J = pose(p), JA = pose(pa), JB = pose(pb);
+  return body(J, ex.hl).concat(ex.props ? ex.props(J, JA, JB) : []);
+}
+function projPrims(list, v) {
+  const out = [];
+  for (const q of list) {
+    if (q.t === 'seg') { const a = proj(q.a, v), b = proj(q.b, v); out.push({ ...q, A: a, B: b, d: (a[2] + b[2]) / 2 }); }
+    else if (q.t === 'circ') { const a = proj(q.p, v); out.push({ ...q, A: a, d: a[2] + .001 }); }
+    else if (q.t === 'poly') { const P = q.pts.map(x => proj(x, v)); out.push({ ...q, H: hull(P), d: P.reduce((s, x) => s + x[2], 0) / P.length + (q.dz || 0) }); }
+    else if (q.t === 'meta') out.meta = { R: proj(q.R, v)[2], L: proj(q.L, v)[2], c: (proj(q.pel, v)[2] + proj(q.neck, v)[2]) / 2 };
+    else if (q.t === 'head') { const a = proj(q.p, v), e = proj(add(add(q.p, mul(q.f, .07)), mul(q.u, .015)), v); out.push({ ...q, A: a, E: e, d: a[2] }); }
+  }
+  return out;
+}
+function bounds(ex, v) {
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (const t of [0, .25, .5, .75, 1]) for (const q of projPrims(prims(ex, t), v)) {
+    if (!q) continue; const pts = q.H || [q.A, q.B].filter(Boolean), r = q.r || q.w / 2 || .1;
+    for (const p of pts) { x0 = Math.min(x0, p[0] - r); x1 = Math.max(x1, p[0] + r); y0 = Math.min(y0, p[1] - r); y1 = Math.max(y1, p[1] + r); }
+  }
+  y0 = Math.min(y0, -.02);
+  const pad = .1, w = x1 - x0 + 2 * pad, h = y1 - y0 + 2 * pad, S = Math.max(w, h / 1.1);
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  return { x: cx - S / 2, y: cy - S * 1.1 / 2, w: S, h: S * 1.1 };
+}
+const n2 = x => (x * 100).toFixed(1);
+function svgFrame(ex, v, t, bb) {
+  const pr = projPrims(prims(ex, t), v);
+  const M = pr.meta, far = M.R < M.L - .08 ? 'R' : M.L < M.R - .08 ? 'L' : null;
+  pr.sort((a, b) => a.d - b.d);
+  let s = '';
+  // suelo
+  if (v.p) {
+    const F = [[-1.6, 0, -1.6], [1.6, 0, -1.6], [1.6, 0, 2], [-1.6, 0, 2]].map(x => proj(x, v));
+    s += `<polygon class="fl" points="${F.map(p => n2(p[0]) + ',' + n2(-p[1])).join(' ')}"/>`;
+  } else s += `<line class="fll" x1="${n2(bb.x - 1)}" y1="0" x2="${n2(bb.x + bb.w + 1)}" y2="0"/>`;
+  for (const q of pr) {
+    let c = q.c;
+    if (q.s && q.s === far) c = c === 'hl' ? 'hlf' : c === 'b' ? 'bf' : c;
+    const x = ((c === 'eq' || c === 'eqd' || c === 'cab') && q.d > M.c + .22) ? ' nr' : '';
+    if (q.t === 'seg') s += `<line class="${c}${x}" x1="${n2(q.A[0])}" y1="${n2(-q.A[1])}" x2="${n2(q.B[0])}" y2="${n2(-q.B[1])}" stroke-width="${n2(q.w)}"/>`;
+    else if (q.t === 'circ') s += `<circle class="${c}c${x}" cx="${n2(q.A[0])}" cy="${n2(-q.A[1])}" r="${n2(q.r)}"/>`;
+    else if (q.t === 'poly') s += `<polygon class="${c}p${x}" points="${q.H.map(p => n2(p[0]) + ',' + n2(-p[1])).join(' ')}"/>`;
+    else if (q.t === 'meta') out.meta = { R: proj(q.R, v)[2], L: proj(q.L, v)[2], c: (proj(q.pel, v)[2] + proj(q.neck, v)[2]) / 2 };
+    else if (q.t === 'head') {
+      s += `<circle class="bc" cx="${n2(q.A[0])}" cy="${n2(-q.A[1])}" r="${n2(LEN.head)}"/>`;
+      const dx = q.E[0] - q.A[0], dy = q.E[1] - q.A[1];
+      if (Math.hypot(dx, dy) > .02 || q.E[2] > q.A[2]) s += `<circle class="eye" cx="${n2(q.E[0])}" cy="${n2(-q.E[1])}" r="1.6"/>`;
+    }
+  }
+  return s;
+}
+if (typeof module !== 'undefined') module.exports = { pose, prims, svgFrame, bounds, seg, circ, box, slab, db, add, sub, mul, mid, norm, merge, n2 };
+
+// Definición de ejercicios (poses A = inicio, B = final de la fase de esfuerzo)
+const STAND = { P: [0, .95, 0], L: 3, arm: { ua: [5, 8], fa: [5, 8] }, leg: { th: [0, 5], sh: [0, 3], ft: [0, -.3, 1] }, anchor: { j: 'anR', y: .075, z: 0 } };
+const SIT = { P: [0, .53, 0], L: -4, arm: { ua: [5, 8], fa: [5, 8] }, leg: { th: [90, 10], sh: [0, 6], ft: [0, -.25, 1] } };
+const P = (base, o) => merge(base, o);
+const bench = (z0, z1, top = .46, x0 = -.17, x1 = .17) => [box([x0, top - .06, z0], [x1, top, z1]), seg([(x0 + x1) / 2, top - .06, z0 + .08], [(x0 + x1) / 2, 0, z0 + .08], .05, 'eq'), seg([(x0 + x1) / 2, top - .06, z1 - .08], [(x0 + x1) / 2, 0, z1 - .08], .05, 'eq')];
+const dbs = (J, ax) => [...db(J.hR, ax), ...db(J.hL, ax)];
+
+const EX = {
+  laterales: {
+    A: P(STAND, { L: 4, arm: { ua: [15, 12], fa: [15, 12] } }),
+    B: P(STAND, { L: 4, arm: { ua: [22, 84], fa: [24, 78] } }),
+    hl: ['delt'], props: J => dbs(J, 'z'), up: 1.4, down: 2.4
+  },
+  pressHombro: {
+    A: P(SIT, { L: -6, arm: { ua: [10, 86], fa: [0, 176] } }),
+    B: P(SIT, { L: -6, arm: { ua: [10, 162], fa: [4, 172] } }),
+    hl: ['delt', 'arms'], up: 1.3, down: 2.4,
+    props: J => [...bench(-.18, .3, .46), box([-.15, .46, -.26], [.15, 1.25, -.2]), ...dbs(J, 'x')]
+  },
+  jalon: {
+    A: P(SIT, { P: [0, .55, 0], L: -10, arm: { ua: [0, 158], fa: [0, 160] }, leg: { th: [92, 10], sh: [-4, 6] } }),
+    B: P(SIT, { P: [0, .55, 0], L: -14, arm: { ua: [12, 34], fa: [-22, 172] }, leg: { th: [92, 10], sh: [-4, 6] } }),
+    hl: ['back'], up: 1.3, down: 2.4,
+    props: J => {
+      const m = mid(J.hR, J.hL), d = norm(sub(J.hR, J.hL));
+      return [...bench(-.2, .28, .47), box([-.25, .68, .3], [.25, .76, .4]), seg([0, .76, .36], [0, .47, .36], .04, 'eq'),
+        seg([0, 0, .7], [0, 2.4, .7], .07, 'eq'), seg([0, 2.4, .7], [0, 2.4, .1], .06, 'eq'), circ([0, 2.32, .12], .07, 'eqd'),
+        seg(m, [0, 2.3, .12], .012, 'cab'), seg(add(J.hL, mul(d, -.14)), add(J.hR, mul(d, .14)), .035, 'eqd')];
+    }
+  },
+  remoPolea: {
+    A: { P: [0, .48, 0], L: 12, arm: { ua: [80, 8], fa: [82, 6] }, leg: { th: [97, 10], sh: [70, 6], ft: [0, 1, .15] } },
+    B: { P: [0, .48, 0], L: -2, arm: { ua: [-40, 14], fa: [92, 4] }, leg: { th: [97, 10], sh: [70, 6], ft: [0, 1, .15] } },
+    hl: ['back', 'rdelt'], up: 1.2, down: 2.4,
+    props: J => {
+      const m = mid(J.hR, J.hL), d = norm(sub(J.hR, J.hL));
+      return [box([-.16, .36, -.35], [.16, .42, .3]), seg([0, .36, 0], [0, 0, 0], .06, 'eq'), box([-.25, .25, .88], [.25, .62, .93]),
+        seg([0, 0, 1.15], [0, 1.3, 1.15], .07, 'eq'), circ([0, .46, 1.0], .045, 'eqd'),
+        seg(m, [0, .46, 1.0], .012, 'cab'), seg(add(J.hL, mul(d, -.12)), add(J.hR, mul(d, .12)), .035, 'eqd')];
+    }
+  },
+  remoUnaMano: {
+    A: { P: [0, .95, 0], L: 80, arm: { ua: [80, 2], fa: [80, 2] }, armL: { ua: [80, -6], fa: [74, -6] }, leg: { th: [-8, 16], sh: [4, 2], ft: [0, -.3, 1] }, legL: { th: [0, -2], sh: [-90, 0], ft: [0, .2, -1] } },
+    B: { P: [0, .95, 0], L: 80, arm: { ua: [12, 14], fa: [80, 0] }, armL: { ua: [80, -6], fa: [74, -6] }, leg: { th: [-8, 16], sh: [4, 2], ft: [0, -.3, 1] }, legL: { th: [0, -2], sh: [-90, 0], ft: [0, .2, -1] } },
+    hl: ['back', 'rdelt'], up: 1.2, down: 2.4,
+    props: J => [...bench(-.6, .75, .47, -.33, -.03), ...db(J.hR, 'z')]
+  },
+  pressPecho: {
+    A: { P: [0, .57, .02], L: -90, arm: { ua: [-52, 49], fa: [90, 0] }, leg: { th: [80, 16], sh: [-8, 10], ft: [0, -.25, 1] } },
+    B: { P: [0, .57, .02], L: -90, arm: { ua: [90, 9], fa: [90, 3] }, leg: { th: [80, 16], sh: [-8, 10], ft: [0, -.25, 1] } },
+    hl: ['chest', 'delt'], up: 1.3, down: 2.4, views: [{ n: 'Desde los pies', yaw: 0, p: 35 }, { n: 'Costado', yaw: 90 }, { n: '3/4', yaw: 45, p: 25 }],
+    props: J => [...bench(-.75, .3, .46), ...dbs(J, 'x')]
+  },
+  flexiones: {
+    A: { P: [0, .5, 0], L: 70, arm: { ua: [70, 21], fa: [70, 21] }, leg: { th: [-70, 4], sh: [-70, 2], ft: [0, -.9, .3] }, anchor: { j: 'hR', y: .03, z: .6 } },
+    B: { P: [0, .5, 0], L: 86, arm: { ua: [-55, 44], fa: [86, 0] }, leg: { th: [-86, 4], sh: [-86, 2], ft: [0, -.9, .3] }, anchor: { j: 'hR', y: .03, z: .6 } },
+    rev: true, hl: ['chest', 'delt', 'arms'], up: 1.2, down: 2.2, props: () => []
+  },
+  facePull: {
+    A: P(STAND, { L: -6, arm: { ua: [92, 6], fa: [92, 4] } }),
+    B: P(STAND, { L: -6, arm: { ua: [-5, 85], fa: [-30, 195] } }),
+    hl: ['rdelt', 'traps'], up: 1.2, down: 2.2,
+    props: J => {
+      const k = add(mid(J.hR, J.hL), [0, 0, .14]);
+      return [seg([0, 0, 1.45], [0, 2.1, 1.45], .07, 'eq'), circ([0, 1.58, 1.38], .045, 'eqd'), seg(k, [0, 1.58, 1.38], .012, 'cab'),
+        seg(k, J.hR, .025, 'eqd'), seg(k, J.hL, .025, 'eqd')];
+    }
+  },
+  pajaros: {
+    A: { P: [0, .53, 0], L: 66, arm: { ua: [66, 8], fa: [66, 6] }, leg: { th: [88, 12], sh: [-2, 8], ft: [0, -.25, 1] } },
+    B: { P: [0, .53, 0], L: 66, arm: { ua: [66, 84], fa: [66, 78] }, leg: { th: [88, 12], sh: [-2, 8], ft: [0, -.25, 1] } },
+    hl: ['rdelt', 'traps'], up: 1.3, down: 2.4,
+    props: J => [...bench(-.3, .12, .46), ...dbs(J, 'z')]
+  },
+  prensa: {
+    A: { P: [0, .55, 0], L: -45, arm: { ua: [-20, 25], fa: [0, 20] }, leg: { th: [165, 12], sh: [75, 8], ft: [0, .707, -.707] } },
+    B: { P: [0, .55, 0], L: -45, arm: { ua: [-20, 25], fa: [0, 20] }, leg: { th: [127, 10], sh: [122, 8], ft: [0, .707, -.707] } },
+    hl: ['legs', 'glutes'], up: 1.3, down: 2.4,
+    props: (J, JA) => {
+      const Dv = norm([0, 1, 1]), Pv = norm([0, 1, -1]), f = J.f, u = J.u;
+      const c = add(mid(J.anR, J.anL), mul(Dv, .03)), cA = add(mid(JA.anR, JA.anL), mul(Dv, .03));
+      const o = [slab(add(c, mul(Pv, -.12)), add(c, mul(Pv, .32)), .34, mul(Dv, .02), 'eqd')];
+      for (const x of [-.4, .4]) o.push(seg(add(add(cA, mul(Dv, -.25)), [x, 0, 0]), add(add(cA, mul(Dv, .75)), [x, 0, 0]), .045, 'eq'));
+      o.push(slab(add(J.pel, mul(f, -.09)), add(J.pel, add(mul(u, .66), mul(f, -.09))), .2, mul(f, .03)));
+      o.push(box([-.2, .38, -.1], [.2, .44, .32]), seg([0, .38, .1], [0, 0, .1], .06, 'eq'));
+      return o;
+    }
+  },
+  goblet: {
+    A: P(STAND, { L: 4, arm: { ua: [25, -12], fa: [172, -14] }, leg: { th: [0, 12], sh: [0, 4] } }),
+    B: P(STAND, { L: 32, arm: { ua: [25, -12], fa: [172, -14] }, leg: { th: [78, 22], sh: [-28, 4] } }),
+    hl: ['legs', 'glutes'], up: 1.4, down: 2.4, rev: true,
+    props: J => db(add(mid(J.hR, J.hL), mul(J.f, .03)), 'y')
+  },
+  rdl: {
+    A: P(STAND, { L: 3, arm: { ua: [4, 6], fa: [4, 4] } }),
+    B: P(STAND, { L: 62, arm: { ua: [38, 6], fa: [38, 4] }, leg: { th: [20, 5], sh: [-6, 3] } }),
+    hl: ['glutes', 'back'], up: 1.4, down: 2.6, rev: true,
+    props: J => dbs(J, 'x')
+  }
+};
+if (typeof module !== 'undefined') module.exports = EX;
+
+// Textos de la guía
+const INFO = {
+  prensa: { n: 'Prensa de piernas', m: 'Cuádriceps y glúteos', where: 'Gym',
+    p1: 'Empujá', p2: 'Bajá lento',
+    steps: ['Sentate con espalda y cola bien apoyadas en el respaldo. Agarrá las manijas de los costados.',
+      'Poné los pies en el centro de la plataforma, separados al ancho de los hombros, con las puntas un poco hacia afuera.',
+      'Empujá apenas la plataforma y destrabá las palancas de seguridad.',
+      'Doblá las rodillas despacio (2–3 s) hasta formar más o menos un ángulo recto, o hasta justo antes de que la cola se despegue del asiento.',
+      'Empujá con todo el pie (talón y planta) hasta casi estirar las piernas. Arriba no trabes las rodillas.',
+      'Al terminar la serie, volvé a trabar la seguridad antes de soltar.'],
+    err: ['Bajar tanto que la cola se despega y la zona lumbar se curva.', 'Trabar las rodillas totalmente estiradas.', 'Dejar que las rodillas se vayan hacia adentro.'],
+    start: 'Empezá solo con la plataforma (o el peso mínimo) y subí de a poco.' },
+  jalon: { n: 'Jalón al pecho', m: 'Dorsales (el músculo que da el ancho de espalda)', where: 'Gym',
+    p1: 'Tirá hacia el pecho', p2: 'Volvé lento',
+    steps: ['Ajustá el rodillo para que trabe firme tus muslos cuando estás sentado.',
+      'Parate, agarrá la barra un poco más ancho que los hombros, con las palmas mirando hacia adelante, y sentate llevándola con vos.',
+      'Brazos estirados arriba, pecho alto. Inclinate hacia atrás apenas (unos 10–15°) y quedate así.',
+      'Tirá llevando los codos hacia abajo y a los costados (pensá en "meter los codos en los bolsillos") hasta que la barra llegue a la parte alta del pecho.',
+      'Volvé en 2–3 s hasta estirar del todo los brazos, dejando que los hombros suban: ese estiramiento también hace trabajar al músculo.'],
+    err: ['Bajar la barra por detrás de la nuca.', 'Balancearse con el cuerpo para mover más peso.', 'Hacer medio recorrido sin estirar arriba.'],
+    start: 'Elegí un peso con el que puedas hacer 12 repeticiones limpias y sentir que te quedan 3 más.' },
+  pressPecho: { n: 'Press de pecho con mancuernas', m: 'Pectorales, hombros (parte delantera) y tríceps', where: 'Gym',
+    p1: 'Empujá', p2: 'Bajá lento',
+    steps: ['Sentate en la punta del banco con las mancuernas paradas sobre los muslos. Acostate y, con ayuda de las rodillas, llevalas a los costados del pecho.',
+      'Pies firmes en el piso. Juntá los omóplatos y llevalos "hacia los bolsillos de atrás"; mantenelos así toda la serie.',
+      'Estirá los brazos con las mancuernas arriba del pecho y las palmas mirando hacia los pies.',
+      'Bajá en 2–3 s con los codos abiertos unos 45° respecto del cuerpo (no en cruz) hasta que las mancuernas queden a los costados del pecho.',
+      'Empujá hacia arriba hasta casi estirar los brazos.',
+      'Para terminar: llevá las mancuernas al pecho, apoyalas en los muslos y sentate. Nunca las sueltes al costado con los brazos estirados.'],
+    err: ['Codos abiertos a 90° (cargan el hombro).', 'Levantar la cola del banco.', 'Rebotar abajo.'],
+    start: 'Probá con 6–8 kg por mano. Alternativa válida: la máquina de press de pecho.' },
+  remoPolea: { n: 'Remo sentado en polea', m: 'Espalda media, dorsales y parte posterior del hombro', where: 'Gym',
+    p1: 'Tirá hacia el ombligo', p2: 'Volvé lento',
+    steps: ['Sentate con los pies en la plataforma y las rodillas un poco flexionadas.',
+      'Agarrá la barra o el agarre con los brazos estirados. Espalda recta, pecho alto.',
+      'Tirá llevando los codos hacia atrás, cerca del cuerpo, hasta que el agarre llegue a la parte baja de las costillas. Al final, juntá los omóplatos 1 segundo.',
+      'Volvé en 2–3 s estirando los brazos. Podés inclinarte un poquito hacia adelante (unos 10°) sin curvar la espalda.'],
+    err: ['Hamacar el torso hacia atrás para mover el peso.', 'Subir los hombros hacia las orejas.', 'Curvar la zona lumbar al estirar.'],
+    start: 'Un peso que te permita 12 repeticiones sin mover el torso.' },
+  laterales: { n: 'Elevaciones laterales', m: 'Parte lateral del hombro (la que más ensancha)', where: 'Gym y casa',
+    p1: 'Subí hacia los costados', p2: 'Bajá lento',
+    steps: ['De pie, pies al ancho de la cadera, una mancuerna en cada mano a los costados, palmas mirando hacia el cuerpo.',
+      'Doblá apenas los codos y dejalos fijos así. Inclinate un poquito hacia adelante.',
+      'Subí los brazos hacia los costados, como si quisieras alejar las manos de vos, hasta la altura de los hombros. El codo va un poco por delante y nunca más abajo que la mano.',
+      'Pausá medio segundo y bajá en 2–3 s.'],
+    err: ['Usar impulso con el cuerpo.', 'Encoger los hombros hacia las orejas.', 'Subir más arriba de los hombros.', 'Usar demasiado peso: es el error más común.'],
+    start: '2–4 kg por mano alcanzan para empezar. Es un músculo chico: poco peso y buena técnica.' },
+  facePull: { n: 'Face pull (tirón a la cara)', m: 'Parte posterior del hombro y trapecio medio', where: 'Gym',
+    p1: 'Tirá hacia la cara', p2: 'Volvé lento',
+    steps: ['Poné la polea a la altura de la frente y colgá la soga (cuerda).',
+      'Agarrá un extremo con cada mano, retrocedé hasta tener los brazos estirados con tensión.',
+      'Tirá de la soga hacia tu cara separando las manos. Los codos van altos y abiertos, a la altura de los hombros.',
+      'Terminás con las manos al costado de las orejas (como mostrando los bíceps). Pausá 1 s y volvé lento.'],
+    err: ['Codos bajos: se convierte en un remo y deja de trabajar el hombro posterior.', 'Tirarse hacia atrás con el cuerpo.'],
+    start: 'Peso liviano: tiene que sentirse en la parte de atrás del hombro, no en los brazos.' },
+  rdl: { n: 'Peso muerto rumano con mancuernas', m: 'Glúteos, isquiotibiales y espalda baja', where: 'Gym',
+    p1: 'Llevá la cola atrás', p2: 'Subí apretando glúteos',
+    steps: ['De pie, pies al ancho de la cadera, mancuernas delante de los muslos con las palmas hacia vos.',
+      'Flexioná un poco las rodillas y dejalas así todo el movimiento.',
+      'Llevá la cola hacia atrás, como cerrando una puerta con ella. El torso baja solo; la espalda queda recta y la mirada en el piso un par de metros adelante.',
+      'Las mancuernas bajan rozando los muslos hasta un poco por debajo de las rodillas, o hasta sentir un tirón fuerte detrás del muslo.',
+      'Subí empujando la cadera hacia adelante y apretando los glúteos.'],
+    err: ['Curvar la espalda: es el error más importante; si pasa, bajá menos.', 'Doblar mucho las rodillas (se convierte en sentadilla).', 'Alejar las mancuernas del cuerpo.'],
+    start: 'Empezá con 6–8 kg por mano y priorizá aprender el movimiento.' },
+  pressHombro: { n: 'Press de hombros sentado', m: 'Hombros (parte delantera y lateral) y tríceps', where: 'Gym y casa',
+    p1: 'Empujá hacia arriba', p2: 'Bajá lento',
+    steps: ['Sentate en un banco con respaldo vertical (en casa, una silla firme) con la espalda apoyada.',
+      'Llevá las mancuernas a la altura de las orejas, codos debajo de las manos y un poco adelante del cuerpo, palmas hacia adelante.',
+      'Empujá hacia arriba hasta casi estirar los brazos; las mancuernas se acercan pero no chocan.',
+      'Bajá en 2–3 s hasta la altura de las orejas.'],
+    err: ['Arquear mucho la zona lumbar o despegar la espalda.', 'Bajar solo hasta la mitad.'],
+    start: '4–6 kg por mano para empezar.' },
+  remoUnaMano: { n: 'Remo con mancuerna a una mano', m: 'Dorsales y espalda media', where: 'Gym y casa',
+    p1: 'Codo hacia la cadera', p2: 'Bajá lento',
+    steps: ['Apoyá la rodilla y la mano izquierdas en un banco (en casa: silla firme, cama o sillón). Mano debajo del hombro, rodilla debajo de la cadera.',
+      'Pie derecho en el piso, un poco hacia afuera. Espalda plana, casi paralela al piso.',
+      'La mancuerna cuelga con el brazo derecho estirado, palma mirando hacia vos.',
+      'Tirá llevando el codo hacia arriba y hacia la cadera hasta que la mancuerna quede al costado de las costillas.',
+      'Bajá lento hasta estirar del todo. Hacé todas las repeticiones y después cambiá de lado.'],
+    err: ['Girar el torso para subir la mancuerna.', 'Tirar "con el bíceps" en vez de con el codo.', 'Curvar la espalda.'],
+    start: '8–10 kg suele ser un buen comienzo.' },
+  pajaros: { n: 'Pájaros sentado (vuelos posteriores)', m: 'Parte posterior del hombro', where: 'Gym y casa',
+    p1: 'Abrí los brazos', p2: 'Bajá lento',
+    steps: ['Sentate en el borde de un banco o silla, pies juntos.',
+      'Inclinate hacia adelante hasta casi apoyar el pecho en los muslos, con la espalda recta.',
+      'Las mancuernas cuelgan detrás de las pantorrillas, palmas enfrentadas, codos apenas flexionados.',
+      'Abrí los brazos hacia los costados hasta la altura de los hombros, como abriendo alas. Pausá un instante.',
+      'Bajá en 2–3 s.'],
+    err: ['Pensar en juntar los omóplatos: pensá en "llevar las manos lejos".', 'Balancearse.', 'Usar mucho peso.'],
+    start: 'Muy liviano: 1–3 kg por mano.' },
+  goblet: { n: 'Sentadilla goblet', m: 'Cuádriceps y glúteos', where: 'Casa',
+    p1: 'Bajá lento', p2: 'Subí empujando el piso',
+    steps: ['Sostené una mancuerna parada contra el pecho, con las dos manos debajo de la cabeza de la pesa (como una copa).',
+      'Pies algo más separados que los hombros, puntas abiertas unos 15–30°.',
+      'Bajá como si te sentaras entre los talones: rodillas hacia afuera siguiendo la dirección de los pies, pecho alto, talones apoyados.',
+      'Bajá hasta donde puedas mantener la espalda recta y los talones en el piso; lo ideal es que los muslos lleguen al menos a quedar paralelos al piso.',
+      'Subí empujando el piso con todo el pie.'],
+    err: ['Levantar los talones.', 'Rodillas que se cierran hacia adentro.', 'Curvar la espalda abajo.'],
+    start: 'Con 8–12 kg alcanza al principio.' },
+  flexiones: { n: 'Flexiones de brazos', m: 'Pectorales, hombros y tríceps', where: 'Casa',
+    p1: 'Bajá lento', p2: 'Empujá',
+    steps: ['Manos en el piso, algo más separadas que los hombros, a la altura del pecho.',
+      'Cuerpo recto como una tabla: apretá glúteos y abdomen.',
+      'Bajá en 2 s con los codos a unos 45° del cuerpo hasta que el pecho casi toque el piso.',
+      'Empujá hasta estirar los brazos.',
+      'Si no llegás a 8 bien hechas, apoyá las manos en una mesa firme o en la cama (más fácil). Cuando hagas más de 20, subí los pies a una silla.'],
+    err: ['Dejar caer la cadera.', 'Codos abiertos en cruz.', 'Hacer medio recorrido.'],
+    start: 'Probá cuántas te salen bien; según eso elegí la variante.' }
+};
+const DAYS = [
+  { id: 'A', t: 'Gym A', when: 'Lunes', items: [['prensa', '3 × 10–12', '2 min'], ['jalon', '3 × 10–12', '2 min'], ['pressPecho', '3 × 8–12', '2 min'], ['remoPolea', '3 × 10–12', '2 min'], ['laterales', '3 × 12–15', '1½ min'], ['facePull', '2 × 15–20', '1 min']] },
+  { id: 'C', t: 'Casa C', when: 'Miércoles', items: [['goblet', '3 × 10–15', '2 min'], ['remoUnaMano', '3 × 10–12 c/lado', '1½ min'], ['flexiones', '3 × hasta dejar 2 en reserva', '2 min'], ['pressHombro', '3 × 10–12', '2 min'], ['laterales', '3 × 12–15', '1½ min'], ['pajaros', '3 × 15–20', '1 min']] },
+  { id: 'B', t: 'Gym B', when: 'Viernes', items: [['rdl', '3 × 10–12', '2 min'], ['pressHombro', '3 × 8–12', '2 min'], ['jalon', '3 × 10–12', '2 min'], ['remoUnaMano', '3 × 10–12 c/lado', '1½ min'], ['laterales', '3 × 12–15', '1½ min'], ['pajaros', '2 × 15–20', '1 min']] },
+  { id: 'D', t: 'Casa D (opcional)', when: 'Sábado o domingo · 20 min', items: [['laterales', '3 × 15', '1 min'], ['pajaros', '3 × 15', '1 min'], ['remoUnaMano', '2 × 12 c/lado', '1 min']] }
+];
+
+{
+const V3 = [{ n: 'Frente', yaw: 0 }, { n: 'Costado', yaw: 90 }, { n: '3/4', yaw: 40, p: 14 }];
+const ORDER = ['jalon', 'remoPolea', 'remoUnaMano', 'laterales', 'pressHombro', 'pajaros', 'facePull', 'pressPecho', 'flexiones', 'prensa', 'goblet', 'rdl'];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const ss = (k, v) => { try { v === undefined ? 0 : localStorage.setItem(k, v); return localStorage.getItem(k); } catch (e) { return null; } };
+
+// Plan por día
+const tabs = $('#tabs'), plan = $('#plan');
+function showDay(id) {
+  const d = DAYS.find(x => x.id === id);
+  tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === id));
+  plan.innerHTML = `<h3 style="margin:6px 0 4px">${d.t} · <span class="note" style="font:16px Barlow">${d.when}</span></h3>
+  <table class="stack"><thead><tr><th>#</th><th>Ejercicio</th><th>Series × reps</th><th>Descanso</th></tr></thead><tbody>${d.items.map((it, i) =>
+    `<tr><td>${i + 1}</td><td><a href="#ex-${it[0]}">${INFO[it[0]].n}</a></td><td class="n">${it[1]}</td><td class="n">${it[2]}</td></tr>`).join('')}</tbody></table>`;
+  ss('rutina-dia', id);
+}
+tabs.innerHTML = DAYS.map(d => `<button role="tab" data-d="${d.id}">${d.t}</button>`).join('');
+tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showDay(b.dataset.d); });
+const saved = ss('rutina-dia'); showDay(DAYS.some(d => d.id === saved) ? saved : 'A');
+
+// Días en que aparece cada ejercicio
+const usedIn = id => DAYS.filter(d => d.items.some(it => it[0] === id)).map(d => d.t.replace(' (opcional)', '')).join(' · ');
+
+// Fichas
+$('#lib').innerHTML = ORDER.map(id => {
+  const I = INFO[id], ex = EX[id], views = ex.views || V3;
+  return `<article class="ex" id="ex-${id}"><h3>${I.n}</h3><span class="tag">${usedIn(id)}</span>
+  <div class="mus"><i></i>${I.m}</div>
+  <div class="views">${views.map((v, k) => `<div class="vw${k ? '' : ' on'}"><svg data-k="${k}" role="img" aria-label="${I.n}, vista ${v.n}"></svg><span>${v.n}</span></div>`).join('')}</div>
+  <div class="vsel">${views.map((v, k) => `<button data-v="${k}" aria-pressed="${!k}">${v.n}</button>`).join('')}</div>
+  <div class="ctl"><button data-a="play" aria-pressed="false">Pausa</button><button data-a="slow" aria-pressed="false">Cámara lenta</button><span class="ph" aria-live="off"></span></div>
+  <h4>Paso a paso</h4><ol>${I.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+  <h4>Errores a evitar</h4><ul>${I.err.map(s => `<li>${s}</li>`).join('')}</ul>
+  <h4>Peso para empezar</h4><p style="margin:4px 0">${I.start}</p>
+  <div class="log"><span>Mi último registro:</span><label>kg <input inputmode="decimal" data-f="kg" id="kg-${id}"></label><label>reps <input inputmode="numeric" data-f="reps" id="rp-${id}"></label></div>
+  </article>`;
+}).join('');
+
+// Animación
+const anims = [];
+function bbox(ex, v) { return bounds(ex, v); }
+function mk(el, ex, views, I) {
+  const svgs = [...el.querySelectorAll('svg')].map(s => { const v = views[+s.dataset.k], bb = bbox(ex, v);
+    s.setAttribute('viewBox', `${n2(bb.x)} ${n2(-bb.y - bb.h)} ${n2(bb.w)} ${n2(bb.h)}`); return { s, v, bb }; });
+  const a = { el, ex, I, svgs, clock: 0, speed: 1, paused: RM, vis: false, ph: el.querySelector('.ph') };
+  anims.push(a); return a;
+}
+function timeline(ex, c) {
+  const d1 = ex.rev ? ex.down : ex.up, d2 = ex.rev ? ex.up : ex.down, h0 = .6, h1 = .5, T = h0 + d1 + h1 + d2;
+  let x = c % T, sm = u => u * u * (3 - 2 * u);
+  if (x < h0) return [0, 0];
+  x -= h0; if (x < d1) return [sm(x / d1), 1];
+  x -= d1; if (x < h1) return [1, 1];
+  x -= h1; return [1 - sm(x / d2), 2];
+}
+function draw(a) {
+  const [t, ph] = a.paused && a.clock === 0 ? [RM ? 1 : 0, 0] : timeline(a.ex, a.clock);
+  for (const o of a.svgs) o.s.innerHTML = svgFrame(a.ex, o.v, t, o.bb);
+  if (a.ph) { a.ph.textContent = ph === 1 ? a.I.p1 : ph === 2 ? a.I.p2 : ''; a.ph.className = 'ph' + (ph === 2 ? ' p2' : ''); }
+}
+for (const id of ORDER) { const el = $('#ex-' + id); mk(el, EX[id], EX[id].views || V3, INFO[id]);
+  for (const inp of el.querySelectorAll('input')) { const k = 'rutina-' + inp.id, v = ss(k); if (v) inp.value = v;
+    inp.addEventListener('input', () => ss(k, inp.value)); } }
+// Figura de portada
+const hs = $('#herosvg'), hv = { n: 'Frente', yaw: 18, p: 6 }, hex = EX.laterales;
+const hero = { el: hs.parentNode, ex: hex, I: INFO.laterales, svgs: [{ s: hs, v: hv, bb: bbox(hex, hv) }], clock: 0, speed: 1, paused: RM, vis: true };
+hs.setAttribute('viewBox', `${n2(hero.svgs[0].bb.x)} ${n2(-hero.svgs[0].bb.y - hero.svgs[0].bb.h)} ${n2(hero.svgs[0].bb.w)} ${n2(hero.svgs[0].bb.h)}`);
+anims.push(hero);
+
+$('#lib').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const a = anims.find(x => x.el === b.closest('.ex'));
+  if (b.dataset.v) { const ex = b.closest('.ex');
+    ex.querySelectorAll('.vw').forEach((w, i) => w.classList.toggle('on', i === +b.dataset.v));
+    ex.querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-pressed', x === b)); return; }
+  if (b.dataset.a === 'play') { a.paused = !a.paused; b.textContent = a.paused ? 'Reproducir' : 'Pausa'; b.setAttribute('aria-pressed', a.paused); if (!a.paused && a.clock === 0) a.clock = .001; }
+  else { a.speed = a.speed === 1 ? .45 : 1; b.setAttribute('aria-pressed', a.speed !== 1); }
+  draw(a);
+});
+const io = new IntersectionObserver(es => { for (const e of es) { const a = anims.find(x => x.el === e.target); if (a) { a.vis = e.isIntersecting; draw(a); } } }, { rootMargin: '100px' });
+anims.forEach(a => { io.observe(a.el); draw(a); if (RM) { const b = a.el.querySelector('[data-a=play]'); if (b) { b.textContent = 'Reproducir'; b.setAttribute('aria-pressed', true); } } });
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  for (const a of anims) if (a.vis && !a.paused) { a.clock += dt * a.speed; draw(a); }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+// Proteína
+const FOOD = [['Pechuga de pollo, 150 g', 45], ['Carne vacuna magra, 150 g', 40], ['Lata de atún al natural', 25], ['3 huevos', 19], ['Lentejas cocidas, 1 taza', 18], ['Queso fresco, 100 g', 15], ['Yogur entero, 200 g', 8], ['Leche, 1 vaso (250 ml)', 8]];
+$('#bars').innerHTML = FOOD.map(f => `<div><i style="width:${f[1] * 3}px"></i><span>${f[0]} · <b>${f[1]} g</b></span></div>`).join('');
+
+// Calculadora de proteína
+const pe = $('#peso'), pg = $('#protg');
+const upd = () => { const k = parseFloat((pe.value || '').replace(',', '.')); pg.textContent = k > 30 && k < 250 ? `${Math.round(k * 1.6)}–${Math.round(k * 2)} g` : '1,6–2 g/kg'; ss('rutina-peso', pe.value); };
+pe.value = ss('rutina-peso') || ''; upd(); pe.addEventListener('input', upd);
+// PWA
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+let dp; const ib = $('#inst');
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); dp = e; ib.hidden = false; });
+ib.addEventListener('click', async () => { if (!dp) return; dp.prompt(); await dp.userChoice; dp = null; ib.hidden = true; });
+}
+
+</script>
+</body>
+</html>
