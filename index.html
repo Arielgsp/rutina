@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1f4fd1"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
-<title>Rutina espalda y hombros</title>
+<title>Rutina cuerpo completo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -69,9 +69,9 @@ a{color:var(--blue)}
 <body>
 <header class="band hero"><div class="in">
  <div>
-  <h1>Espalda ancha y hombros, desde cero</h1>
-  <p class="lead">Rutina de cuerpo completo con foco en espalda y hombros: 2 días de gimnasio y 1 o 2 en casa con mancuernas. Cada ejercicio tiene su animación vista de frente, de costado y en diagonal, y los pasos uno por uno.</p>
-  <div class="stats"><div><b>3–4</b><span>días por semana</span></div><div><b>50–60 min</b><span>por sesión</span></div><div><b>12 semanas</b><span>primer bloque</span></div></div>
+  <h1>Espalda, hombros, pecho y brazos, desde cero</h1>
+  <p class="lead">Rutina de cuerpo completo para ganar masa, con foco en espalda, hombros, pecho y brazos: 2 días de gimnasio y 1 o 2 en casa con mancuernas. Cada ejercicio tiene su animación vista de frente, de costado y en diagonal, y los pasos uno por uno.</p>
+  <div class="stats"><div><b>3–4</b><span>días por semana</span></div><div><b>55–65 min</b><span>por sesión</span></div><div><b>12 semanas</b><span>primer bloque</span></div></div>
  </div>
  <div class="herofig" aria-label="Figura animada haciendo elevaciones laterales"><svg id="herosvg"></svg></div>
 </div></header>
@@ -96,13 +96,14 @@ a{color:var(--blue)}
   <div><h3>Cuánto esforzarte</h3><p>Terminá cada serie sintiendo que te quedaban <b>1 a 3 repeticiones más</b> con buena técnica. Si te quedaban 5 o más, el peso es poco. Si la técnica se rompe, cortá ahí.</p></div>
   <div><h3>Cómo subir de peso</h3><p>Cuando hacés el máximo del rango en todas las series (por ejemplo, 12-12-12), la próxima vez subí el peso lo mínimo posible y volvé a empezar desde abajo del rango (10). Anotá siempre peso y repeticiones.</p></div>
   <div><h3>Calentamiento</h3><p>5 minutos de bici o caminata y, en el primer ejercicio de espalda, de hombros y de piernas, 1–2 series cortas con poco peso antes de las series de verdad.</p></div>
+  <div><h3>Superserie</h3><p>Los dos ejercicios de brazos marcados como <b>superserie</b> se hacen alternados: una serie de bíceps, 1 minuto de descanso, una serie de tríceps, 1 minuto, y así hasta completar. Ahorra tiempo sin perder calidad, porque son músculos distintos.</p></div>
   <div><h3>Ritmo</h3><p>La parte que hace fuerza, controlada (alrededor de 1 segundo). La vuelta, lenta: 2–3 segundos. Nunca rebotes. Respirá: soltá el aire al hacer fuerza y tomalo al volver.</p></div>
  </div>
  <p class="warn" style="margin-top:22px"><b>Dolor:</b> el ardor muscular y la fatiga son normales; las agujetas de los primeros días también. Un dolor punzante, en la articulación, o que no se va al terminar, no: pará ese ejercicio y consultá. Si tenés alguna condición médica, consultá con tu médico antes de empezar.</p>
 </div></section>
 
 <section class="band" id="ejercicios"><div class="in">
- <h2>Los 12 ejercicios</h2>
+ <h2>Los 17 ejercicios</h2>
  <p class="note">En coral, el músculo que trabaja. La figura gris es el lado más lejano del cuerpo. Podés pausar o ver en cámara lenta. Lo que anotes en “Mi último registro” queda guardado solo en este navegador.</p>
  <div class="lib" id="lib"></div>
 </div></section>
@@ -135,6 +136,7 @@ a{color:var(--blue)}
   <li><b>Cada músculo se entrena 2–3 veces por semana.</b> Un metaanálisis sobre frecuencia concluyó que, con el mismo volumen, entrenar cada músculo dos veces por semana da más crecimiento que una sola (<a href="https://pubmed.ncbi.nlm.nih.gov/27102172/">Schoenfeld y col., 2016</a>).</li>
   <li><b>Espalda: unas 15 series semanales; hombro lateral: 9–12.</b> El crecimiento aumenta con la cantidad de series semanales; con 10 o más por músculo los resultados fueron mejores que con menos (<a href="https://www.researchgate.net/publication/305455324">Schoenfeld, Ogborn y Krieger, 2017</a>). Empezamos en la zona baja-media porque sos principiante.</li>
   <li><b>Proteína ≈ 1,6 g/kg.</b> En el metaanálisis más grande sobre el tema, por encima de unos 1,6 g por kilo por día ya no hubo más ganancia de masa muscular (<a href="https://pubmed.ncbi.nlm.nih.gov/28698222/">Morton y col., 2018</a>).</li>
+  <li><b>Pecho: 9 series semanales (más las flexiones); bíceps y tríceps: 4–6 series directas.</b> Los brazos ya trabajan mucho en los remos, jalones y presses, así que con poco trabajo directo alcanza al principio; sumar más sin necesidad solo alarga las sesiones.</li>
   <li><b>El ancho viene de dos lugares:</b> los dorsales (jalón y remos) y la parte lateral del hombro (elevaciones laterales). Por eso son los ejercicios que más se repiten en la semana.</li>
  </ul>
  <p class="note">Esta guía no reemplaza a un profesional. En el gimnasio, pedile al instructor que te mire la técnica los primeros días: es gratis y vale oro.</p>
@@ -290,6 +292,39 @@ const bench = (z0, z1, top = .46, x0 = -.17, x1 = .17) => [box([x0, top - .06, z
 const dbs = (J, ax) => [...db(J.hR, ax), ...db(J.hL, ax)];
 
 const EX = {
+  pressInclinado: {
+    A: { P: [0, .55, 0], L: -60, arm: { ua: [-52, 49], fa: [120, 0] }, leg: { th: [80, 14], sh: [-6, 10], ft: [0, -.25, 1] } },
+    B: { P: [0, .55, 0], L: -60, arm: { ua: [120, 9], fa: [120, 4] }, leg: { th: [80, 14], sh: [-6, 10], ft: [0, -.25, 1] } },
+    hl: ['chest', 'delt'], up: 1.3, down: 2.4,
+    props: J => [box([-.17, .38, -.2], [.17, .44, .3]), seg([0, .38, 0], [0, 0, 0], .06, 'eq'),
+      slab(add(J.pel, mul(J.f, -.1)), add(J.pel, add(mul(J.u, .75), mul(J.f, -.1))), .16, mul(J.f, .03)), seg(add(J.pel, mul(J.u, .6)), [0, 0, -.5], .05, 'eq'), ...dbs(J, 'x')]
+  },
+  curl: {
+    A: P(STAND, { L: 3, arm: { ua: [4, 6], fa: [4, 6] } }),
+    B: P(STAND, { L: 3, arm: { ua: [6, 6], fa: [140, 6] } }),
+    hl: ['arms'], up: 1.2, down: 2.4, props: J => dbs(J, 'x')
+  },
+  martillo: {
+    A: P(STAND, { L: 3, arm: { ua: [4, 6], fa: [4, 6] } }),
+    B: P(STAND, { L: 3, arm: { ua: [6, 6], fa: [140, 6] } }),
+    hl: ['arms'], up: 1.2, down: 2.4, props: J => dbs(J, 'z')
+  },
+  pushdown: {
+    A: P(STAND, { L: 12, arm: { ua: [10, -8], fa: [105, -14] } }),
+    B: P(STAND, { L: 12, arm: { ua: [10, -8], fa: [8, -14] } }),
+    hl: ['arms'], up: 1.1, down: 2.2,
+    props: J => {
+      const k = add(mid(J.hR, J.hL), [0, .12, .02]);
+      return [seg([0, 0, .6], [0, 2.2, .6], .07, 'eq'), seg([0, 2.2, .6], [0, 2.2, .3], .06, 'eq'), circ([0, 2.12, .3], .045, 'eqd'),
+        seg(k, [0, 2.12, .3], .012, 'cab'), seg(k, J.hR, .025, 'eqd'), seg(k, J.hL, .025, 'eqd')];
+    }
+  },
+  frances: {
+    A: P(SIT, { L: 0, arm: { ua: [-8, 188], fa: [-40, -23] } }),
+    B: P(SIT, { L: 0, arm: { ua: [-8, 188], fa: [-8, 203] } }),
+    hl: ['arms'], up: 1.2, down: 2.4,
+    props: J => [...bench(-.2, .3, .46), ...db(mid(J.hR, J.hL), sub(mid(J.hR, J.hL), mid(J.elR, J.elL)))]
+  },
   laterales: {
     A: P(STAND, { L: 4, arm: { ua: [15, 12], fa: [15, 12] } }),
     B: P(STAND, { L: 4, arm: { ua: [22, 84], fa: [24, 78] } }),
@@ -387,6 +422,49 @@ if (typeof module !== 'undefined') module.exports = EX;
 
 // Textos de la guía
 const INFO = {
+  pressInclinado: { n: 'Press inclinado con mancuernas', m: 'Pectoral superior y hombros (parte delantera)', where: 'Gym',
+    p1: 'Empujá', p2: 'Bajá lento',
+    steps: ['Poné el respaldo del banco en una inclinación baja, de unos 30° (uno o dos puntos desde horizontal).',
+      'Sentate con las mancuernas sobre los muslos, recostate y llevalas a los costados del pecho con ayuda de las rodillas.',
+      'Espalda y cabeza apoyadas, pies firmes en el piso, omóplatos juntos y hacia abajo.',
+      'Empujá hacia arriba, hacia el techo, hasta casi estirar los brazos sobre la parte alta del pecho.',
+      'Bajá en 2–3 s con los codos a unos 45° del cuerpo hasta que las mancuernas queden al costado del pecho.'],
+    err: ['Inclinar demasiado el respaldo (pasa a trabajar casi todo el hombro).', 'Codos abiertos en cruz.', 'Despegar la cola del asiento.'],
+    start: 'Un poco menos que en el press plano: 5–7 kg por mano.' },
+  curl: { n: 'Curl de bíceps con mancuernas', m: 'Bíceps', where: 'Gym y casa',
+    p1: 'Subí', p2: 'Bajá lento',
+    steps: ['De pie, pies al ancho de la cadera, mancuernas a los costados con las palmas mirando hacia adelante.',
+      'Pegá los codos a los costados del cuerpo: no se mueven en todo el ejercicio.',
+      'Doblá los codos y subí las mancuernas hacia los hombros, solo moviendo el antebrazo.',
+      'Apretá el bíceps arriba un instante y bajá en 2–3 s hasta estirar del todo el brazo.'],
+    err: ['Balancear el cuerpo o tirar los hombros hacia atrás para ayudarte.', 'Adelantar los codos al subir.', 'No estirar del todo abajo.'],
+    start: '5–7 kg por mano.' },
+  martillo: { n: 'Curl martillo', m: 'Bíceps y braquial (la parte de afuera del brazo y el antebrazo)', where: 'Casa',
+    p1: 'Subí', p2: 'Bajá lento',
+    steps: ['De pie, mancuernas a los costados con las palmas mirando hacia el cuerpo (como si agarraras un martillo).',
+      'Codos pegados a los costados.',
+      'Subí doblando los codos, manteniendo las palmas enfrentadas todo el recorrido.',
+      'Bajá en 2–3 s hasta estirar el brazo.'],
+    err: ['Balancear el cuerpo.', 'Despegar los codos del torso.'],
+    start: 'Lo mismo o un poco más que en el curl común: 6–8 kg.' },
+  pushdown: { n: 'Extensión de tríceps en polea', m: 'Tríceps (la parte de atrás del brazo, la que más volumen le da)', where: 'Gym',
+    p1: 'Empujá hacia abajo', p2: 'Volvé lento',
+    steps: ['Poné la polea arriba de todo, con la soga o una barra corta.',
+      'Agarrala, parate cerca de la máquina e inclinate un poquito hacia adelante.',
+      'Codos pegados a los costados del cuerpo; los antebrazos arrancan más o menos horizontales.',
+      'Empujá hacia abajo estirando los codos hasta tener los brazos rectos. Con soga, al final separá un poco las manos.',
+      'Volvé lento hasta que los antebrazos queden horizontales. Los codos no se mueven.'],
+    err: ['Despegar los codos del cuerpo o moverlos hacia adelante.', 'Usar el peso del cuerpo para empujar.'],
+    start: 'Un peso que te permita 12 repeticiones sin mover los codos.' },
+  frances: { n: 'Extensión de tríceps sobre la cabeza', m: 'Tríceps, sobre todo la porción larga', where: 'Casa',
+    p1: 'Estirá hacia arriba', p2: 'Bajá lento detrás de la cabeza',
+    steps: ['Sentate en un banco o silla con la espalda recta.',
+      'Agarrá una sola mancuerna con las dos manos, por debajo de la cabeza de la pesa, y llevala arriba de tu cabeza con los brazos estirados.',
+      'Dejá los codos apuntando al techo y cerca de la cabeza.',
+      'Doblá los codos y bajá la mancuerna detrás de la cabeza en 2–3 s, hasta sentir el estiramiento en la parte de atrás del brazo.',
+      'Estirá los brazos para volver arriba. Solo se mueven los antebrazos.'],
+    err: ['Abrir mucho los codos.', 'Arquear la zona lumbar.', 'Bajar rápido: la pesa pasa cerca de la cabeza.'],
+    start: 'Una mancuerna de 6–8 kg.' },
   prensa: { n: 'Prensa de piernas', m: 'Cuádriceps y glúteos', where: 'Gym',
     p1: 'Empujá', p2: 'Bajá lento',
     steps: ['Sentate con espalda y cola bien apoyadas en el respaldo. Agarrá las manijas de los costados.',
@@ -495,15 +573,15 @@ const INFO = {
     start: 'Probá cuántas te salen bien; según eso elegí la variante.' }
 };
 const DAYS = [
-  { id: 'A', t: 'Gym A', when: 'Lunes', items: [['prensa', '3 × 10–12', '2 min'], ['jalon', '3 × 10–12', '2 min'], ['pressPecho', '3 × 8–12', '2 min'], ['remoPolea', '3 × 10–12', '2 min'], ['laterales', '3 × 12–15', '1½ min'], ['facePull', '2 × 15–20', '1 min']] },
-  { id: 'C', t: 'Casa C', when: 'Miércoles', items: [['goblet', '3 × 10–15', '2 min'], ['remoUnaMano', '3 × 10–12 c/lado', '1½ min'], ['flexiones', '3 × hasta dejar 2 en reserva', '2 min'], ['pressHombro', '3 × 10–12', '2 min'], ['laterales', '3 × 12–15', '1½ min'], ['pajaros', '3 × 15–20', '1 min']] },
-  { id: 'B', t: 'Gym B', when: 'Viernes', items: [['rdl', '3 × 10–12', '2 min'], ['pressHombro', '3 × 8–12', '2 min'], ['jalon', '3 × 10–12', '2 min'], ['remoUnaMano', '3 × 10–12 c/lado', '1½ min'], ['laterales', '3 × 12–15', '1½ min'], ['pajaros', '2 × 15–20', '1 min']] },
-  { id: 'D', t: 'Casa D (opcional)', when: 'Sábado o domingo · 20 min', items: [['laterales', '3 × 15', '1 min'], ['pajaros', '3 × 15', '1 min'], ['remoUnaMano', '2 × 12 c/lado', '1 min']] }
+  { id: 'A', t: 'Gym A', when: 'Lunes', items: [['prensa', '3 × 10–12', '2 min'], ['jalon', '3 × 10–12', '2 min'], ['pressPecho', '3 × 8–12', '2 min'], ['remoPolea', '3 × 10–12', '2 min'], ['laterales', '3 × 12–15', '1½ min'], ['curl', '2 × 10–12', 'superserie'], ['pushdown', '2 × 10–12', 'superserie']] },
+  { id: 'C', t: 'Casa C', when: 'Miércoles', items: [['goblet', '3 × 10–15', '2 min'], ['remoUnaMano', '3 × 10–12 c/lado', '1½ min'], ['flexiones', '3 × hasta dejar 2 en reserva', '2 min'], ['pressHombro', '3 × 10–12', '2 min'], ['laterales', '3 × 12–15', '1½ min'], ['martillo', '2 × 10–12', 'superserie'], ['frances', '2 × 10–12', 'superserie']] },
+  { id: 'B', t: 'Gym B', when: 'Viernes', items: [['rdl', '3 × 10–12', '2 min'], ['pressInclinado', '3 × 8–12', '2 min'], ['jalon', '3 × 10–12', '2 min'], ['remoUnaMano', '3 × 10–12 c/lado', '1½ min'], ['laterales', '3 × 12–15', '1½ min'], ['facePull', '2 × 15–20', '1 min']] },
+  { id: 'D', t: 'Casa D (opcional)', when: 'Sábado o domingo · 25 min', items: [['laterales', '3 × 15', '1 min'], ['pajaros', '3 × 15', '1 min'], ['curl', '2 × 12', 'superserie'], ['frances', '2 × 12', 'superserie']] }
 ];
 
 {
 const V3 = [{ n: 'Frente', yaw: 0 }, { n: 'Costado', yaw: 90 }, { n: '3/4', yaw: 40, p: 14 }];
-const ORDER = ['jalon', 'remoPolea', 'remoUnaMano', 'laterales', 'pressHombro', 'pajaros', 'facePull', 'pressPecho', 'flexiones', 'prensa', 'goblet', 'rdl'];
+const ORDER = ['jalon', 'remoPolea', 'remoUnaMano', 'laterales', 'pressHombro', 'pajaros', 'facePull', 'pressPecho', 'pressInclinado', 'flexiones', 'curl', 'martillo', 'pushdown', 'frances', 'prensa', 'goblet', 'rdl'];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = s => document.querySelector(s);
 const ss = (k, v) => { try { v === undefined ? 0 : localStorage.setItem(k, v); return localStorage.getItem(k); } catch (e) { return null; } };
@@ -515,7 +593,7 @@ function showDay(id) {
   tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === id));
   plan.innerHTML = `<h3 style="margin:6px 0 4px">${d.t} · <span class="note" style="font:16px Barlow">${d.when}</span></h3>
   <table class="stack"><thead><tr><th>#</th><th>Ejercicio</th><th>Series × reps</th><th>Descanso</th></tr></thead><tbody>${d.items.map((it, i) =>
-    `<tr><td>${i + 1}</td><td><a href="#ex-${it[0]}">${INFO[it[0]].n}</a></td><td class="n">${it[1]}</td><td class="n">${it[2]}</td></tr>`).join('')}</tbody></table>`;
+    `<tr><td>${i + 1}</td><td><a href="#ex-${it[0]}">${INFO[it[0]].n}</a></td><td class="n">${it[1]}</td><td class="n">${it[2] === 'superserie' ? '<b>Superserie</b> · 1 min' : it[2]}</td></tr>`).join('')}</tbody></table>`;
   ss('rutina-dia', id);
 }
 tabs.innerHTML = DAYS.map(d => `<button role="tab" data-d="${d.id}">${d.t}</button>`).join('');
