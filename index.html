@@ -323,7 +323,7 @@ const EX = {
     A: P(SIT, { L: 0, arm: { ua: [-6, 195], fa: [-38, -14] } }),
     B: P(SIT, { L: 0, arm: { ua: [-6, 195], fa: [-6, 195] } }),
     hl: ['arms'], up: 1.2, down: 2.4,
-    props: J => [...bench(-.2, .3, .46), ...(() => { const h = mid(J.hR, J.hL), d = norm(sub(h, mid(J.elR, J.elL))); return db(add(h, mul(d, .09)), d); })()]
+    props: J => [...bench(-.2, .3, .46), ...db(add(mid(J.hR, J.hL), [0, -.1, -.01]), 'y')]
   },
   laterales: {
     A: P(STAND, { L: 4, arm: { ua: [15, 12], fa: [15, 12] } }),
